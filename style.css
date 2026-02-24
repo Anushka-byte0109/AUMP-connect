@@ -256,3 +256,39 @@ nav a {
 .role-selection button.active-role {
     background: #2563eb;
 }
+.dashboard {
+    display: flex;
+}
+
+.sidebar {
+    width: 200px;
+    background: #1f2a3a;
+    padding: 20px;
+    min-height: 100vh;
+}
+
+.sidebar h3 {
+    color: white;
+    margin-bottom: 20px;
+}
+
+.sidebar button {
+    display: block;
+    width: 100%;
+    margin-bottom: 10px;
+    padding: 8px;
+    background: #2f3e52;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+.sidebar button:hover {
+    background: #3f5fa8;
+}
+
+.content {
+    flex: 1;
+    padding: 20px;
+}
