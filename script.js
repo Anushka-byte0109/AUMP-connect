@@ -1,10 +1,11 @@
-
 let seniors = [
     {
         name: "Rohit Sharma",
         field: "Data Science",
         company: "TCS",
         skills: "Python, Machine Learning",
+        academicYear: "2018 - 2022",
+        role: "alumni",
         recommended: false
     },
     {
@@ -12,6 +13,8 @@ let seniors = [
         field: "MBA",
         company: "Deloitte",
         skills: "Business Analytics, Management",
+        academicYear: "2017 - 2021",
+        role: "alumni",
         recommended: false
     },
     {
@@ -19,6 +22,8 @@ let seniors = [
         field: "GATE, Core Electronics",
         company: "ISRO",
         skills: "Electronics, Embedded Systems",
+        academicYear: "2016 - 2020",
+        role: "alumni",
         recommended: false
     },
     {
@@ -26,6 +31,8 @@ let seniors = [
         field: "Cyber Security",
         company: "Infosys",
         skills: "Network Security, Ethical Hacking",
+        academicYear: "2018 - 2022",
+        role: "alumni",
         recommended: false
     
     },
@@ -34,6 +41,8 @@ let seniors = [
         field: "Web Development",
         company: "Flipkart",
         skills: "React, Node.js, UI/UX",
+        academicYear: "2017 - 2021",
+        role: "alumni",
         recommended: false
     },
     {
@@ -41,6 +50,8 @@ let seniors = [
         field: "Product Management",
         company: "Amazon",
         skills: "Product Strategy, Analytics",
+        academicYear: "2016 - 2020",
+        role: "alumni",
         recommended: false
     },
     {
@@ -48,6 +59,8 @@ let seniors = [
         field: "Government Jobs",
         company: "UPSC Qualified",
         skills: "Civil Services, Public Policy",
+        academicYear: "2018 - 2022",
+        role: "alumni",
         recommended: false
     },
     {
@@ -55,6 +68,8 @@ let seniors = [
         field: "Startups",
         company: "Founder - TechNova",
         skills: "Entrepreneurship, Fundraising",
+        academicYear: "2017 - 2021",
+        role: "alumni",
         recommended: false
     },
     {
@@ -63,6 +78,7 @@ let seniors = [
         company: "Final Year - BTech CSE",
         skills: "Data Structures, Aptitude, Mock Interviews",
         role: "Senior",
+        academicYear: "2022 - 2026",
         recommended: false
     },
     {
@@ -71,6 +87,7 @@ let seniors = [
         company: "3rd Year - BTech CSE",
         skills: "React, Node.js, UI Design",
         role: "Senior",
+        academicYear: "2022 - 2026",
         recommended: false
     },
     {
@@ -79,6 +96,7 @@ let seniors = [
         company: "3rd Year - BTech IT",
         skills: "Codeforces, LeetCode, Algorithms",
         role: "Senior",
+        academicYear: "2021 - 2025",
         recommended: false
     
     }   
@@ -111,7 +129,7 @@ const currentRole = localStorage.getItem("currentRole");
 if (currentRole === "faculty" && senior.role && senior.role.toLowerCase() === "alumni") {
     recommendButton = `<button onclick="recommendAlumni(${index})">⭐ Recommend</button>`;
 }
-        
+
 if (senior.recommended) {
     recommendationTag = "<p style='color:#facc15;'>⭐ Faculty Recommended</p>";
 }
@@ -202,7 +220,6 @@ function submitRequest() {
     alert("Request Sent Successfully!");
     closeModal();
 }
-
 let selectedRole = "";
 
 function selectRole(role, element) {
@@ -212,6 +229,8 @@ function selectRole(role, element) {
     buttons.forEach(btn => btn.classList.remove("active-role"));
 
     element.classList.add("active-role");
+
+    // 👇 NEW PART (auto-fill ID field)
     document.getElementById("userId").value = role;
 }
 function login() {
@@ -250,5 +269,38 @@ function recommendAlumni(index) {
     seniors[index].recommended = true;
     saveData();
     displayProfiles(seniors);
-
 }
+function filterCategory(category) {
+
+    const filtered = seniors.filter(person => person.role === category);
+
+    const container = document.getElementById("profilesContainer");
+    container.innerHTML = "";
+
+    filtered.forEach(person => {
+
+        let extraInfo = "";
+
+        if (category === "faculty") {
+            extraInfo = `<p><b>Branch:</b> ${person.branch}</p>`;
+        }
+        else if (category === "alumni") {
+            extraInfo = `<p><b>Academic Years:</b> ${person.academicYear}</p>`;
+        }
+        else if (category === "student") {
+            extraInfo = `<p><b>Academic Years:</b> ${person.academicYear}</p>`;
+        }
+
+        container.innerHTML += `
+            <div class="card">
+                <h3>${person.name}</h3>
+                ${extraInfo}
+            </div>
+        `;
+    });
+}
+
+// Show all profiles when page loads
+document.addEventListener("DOMContentLoaded", function () {
+    displayProfiles(seniors);
+});
