@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-<!DOCTYPE html>
 <html>
 <head>
     <title>Alumni Profiles</title>
@@ -11,30 +10,47 @@
     <h2>AUMP Connect</h2>
     <a href="index.html">Home</a>
 </nav>
-<div class="search-section"></div>
-<div class="suggestions">
-    <p style="text-align:center;">Popular Career Paths:</p>
-    <div class="tags">
-        <span onclick="quickSearch('Data Science')">Data Science</span>
-        <span onclick="quickSearch('Web Development')">Web Development</span>
-        <span onclick="quickSearch('Cyber Security')">Cyber Security</span>
-        <span onclick="quickSearch('Artificial Intelligence')">Artificial Intelligence</span>
-        <span onclick="quickSearch('MBA')">MBA</span>
-        <span onclick="quickSearch('Product Management')">Product Management</span>
-        <span onclick="quickSearch('GATE')">GATE</span>
-        <span onclick="quickSearch('Government Jobs')">Government Jobs</span>
-        <span onclick="quickSearch('Core Electronics')">Core Electronics</span>
-        <span onclick="quickSearch('Startups')">Startups</span>
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h3>Categories</h3>
+        <button onclick="filterCategory('faculty')">Faculties</button>
+        <button onclick="filterCategory('alumni')">Alumni</button>
+        <button onclick="filterCategory('student')">Students</button>
+    </div>
+
+    <!-- Main Content -->
+    <div class="content">
+
+        <div class="suggestions">
+            <p style="text-align:center;">Popular Career Paths:</p>
+            <div class="tags">
+                <span onclick="quickSearch('Data Science')">Data Science</span>
+                <span onclick="quickSearch('Web Development')">Web Development</span>
+                <span onclick="quickSearch('Cyber Security')">Cyber Security</span>
+                <span onclick="quickSearch('Artificial Intelligence')">Artificial Intelligence</span>
+                <span onclick="quickSearch('MBA')">MBA</span>
+                <span onclick="quickSearch('Product Management')">Product Management</span>
+                <span onclick="quickSearch('GATE')">GATE</span>
+                <span onclick="quickSearch('Government Jobs')">Government Jobs</span>
+                <span onclick="quickSearch('Core Electronics')">Core Electronics</span>
+                <span onclick="quickSearch('Startups')">Startups</span>
+            </div>
+        </div>
+
+        <div class="search-section">
+            <input type="text" id="searchInput" placeholder="Search by interest">
+            <button onclick="searchProfiles()">Search</button>
+        </div>
+
+        <div id="profilesContainer"></div>
+
     </div>
 </div>
-<div class="search-section">
-    <input type="text" id="searchInput" placeholder="Search by interest (e.g. Data Science, MBA, GATE)">
-    <button onclick="searchProfiles()">Search</button>
-</div>
 
-<div id="profilesContainer"></div>
-
-<script src="script.js"></script>
+<!-- Modal -->
 <div id="requestModal" class="modal">
     <div class="modal-content">
         <h3>Send Mentorship Request</h3>
@@ -44,5 +60,8 @@
         <button onclick="closeModal()">Cancel</button>
     </div>
 </div>
+
+<script src="script.js"></script>
+
 </body>
 </html>
