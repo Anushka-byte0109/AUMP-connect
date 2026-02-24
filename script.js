@@ -111,7 +111,7 @@ const currentRole = localStorage.getItem("currentRole");
 if (currentRole === "faculty" && senior.role && senior.role.toLowerCase() === "alumni") {
     recommendButton = `<button onclick="recommendAlumni(${index})">⭐ Recommend</button>`;
 }
-        let recommendationTag = "";
+        
 if (senior.recommended) {
     recommendationTag = "<p style='color:#facc15;'>⭐ Faculty Recommended</p>";
 }
@@ -212,6 +212,7 @@ function selectRole(role, element) {
     buttons.forEach(btn => btn.classList.remove("active-role"));
 
     element.classList.add("active-role");
+    document.getElementById("userId").value = role;
 }
 function login() {
     const id = document.getElementById("userId").value;
@@ -249,4 +250,5 @@ function recommendAlumni(index) {
     seniors[index].recommended = true;
     saveData();
     displayProfiles(seniors);
+
 }
